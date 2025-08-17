@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+    <title>Simulación e-commerce</title>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>Tienda Demo</h1>
+      <div class="tools">
+        <label class="muted" for="currency">Moneda</label>
+        <select id="currency" aria-label="Seleccionar moneda">
+          <option value="USD" selected>USD</option>
+          <option value="CLP">CLP</option>
+        </select>
+        <span id="fx-note" class="muted" style="font-size:.85rem"></span>
+        <span class="muted">Carrito</span>
+        <span id="cart-count" class="badge" aria-live="polite">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Productos sin imágenes producto de error 403 por parte de imgur</h2>
+      <div id="products" class="grid" aria-live="polite"></div>
+    </section>
+
+    <aside class="cart" aria-label="Carrito de compras">
+      <h2>Tu carrito</h2>
+      <div id="cart-list"></div>
+      <div class="row" style="margin-top:8px">
+        <span class="muted">Subtotal</span>
+        <span id="cart-subtotal" class="price">$0</span>
+      </div>
+      <div class="row total">
+        <span>Total</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <div class="actions">
+        <button id="checkout" disabled>Finalizar compra</button>
+        <button id="clear-cart" class="secondary" disabled>Vaciar</button>
+      </div>
+    </aside>
+  </main>
+
+  <template id="product-card-tpl">
+    <article class="card">
+      <img alt="Imagen de producto" loading="lazy" />
+      <div>
+        <strong class="title"></strong>
+        <div class="muted category"></div>
+      </div>
+      <div class="row">
+        <span class="price"></span>
+        <button class="add">Agregar</button>
+      </div>
+      <p class="muted desc"></p>
+    </article>
+  </template>
